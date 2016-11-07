@@ -1,0 +1,25 @@
+Welcome to the XPath-for-XSD wiki!
+
+
+.App can convert this:
+	<xs:complexType name="tservice" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+		<xs:sequence>
+			<xs:element name="code" type="xs:string" />
+				<xs:element maxOccurs="unbounded" minOccurs="0" name="params" nillable="true">
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="name" type="xs:string" />
+							<xs:element minOccurs="0" name="value" type="xs:string" />
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+----
+
+Into something like this:
+/code
+/params[]
+/params[]/name
+/params[]/value
+----
